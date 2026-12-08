@@ -56,12 +56,40 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);fon
 footer .wrap{display:flex;gap:14px 26px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--dim)}
 .lang{color:var(--dim);font-size:13.5px;white-space:nowrap}.lang a{color:var(--dim)}.lang b{color:var(--text);font-weight:600}
+.sticky{position:sticky;top:0;z-index:10;background:rgba(11,11,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand img{width:28px;height:28px;border-radius:7px;vertical-align:middle;margin-right:10px}
+nav{align-items:center}
+.btn.gold{background:linear-gradient(135deg,#F6E7B8,#E8CF94 45%,#B8954E);color:#1A1408;border-color:transparent}
+.btn.small{padding:8px 16px;font-size:14px;color:#1A1408!important}
+.goldtext{background:linear-gradient(90deg,#F6E7B8,#E8CF94 50%,#B8954E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.khero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.glow{position:absolute;left:50%;top:-120px;width:min(760px,100%);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(232,207,148,.18),rgba(232,207,148,0));pointer-events:none;z-index:-1}
+.kicon{width:84px;height:84px;border-radius:20px;box-shadow:0 0 40px rgba(232,207,148,.35);margin-bottom:22px;display:block}
+.trust{color:var(--dim);font-size:14px;margin-top:18px}
+.phone{justify-self:center;width:min(300px,100%);border-radius:40px;padding:10px;background:#1b1b1f;border:1px solid rgba(232,207,148,.35);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(232,207,148,.12)}
+.phone img{width:100%;height:auto;display:block;border-radius:31px}
+.stripsec{padding:40px 0 48px;overflow:hidden}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:0 20px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 150px;width:150px;height:150px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fgrid .wide{grid-column:span 2;border-color:rgba(232,207,148,.4);background:linear-gradient(135deg,rgba(232,207,148,.1),var(--surface) 60%)}
+.fgrid .wide h3{font-size:24px}
+.plan{position:relative}
+.plan.gold{border:1.5px solid #E8CF94;box-shadow:0 0 34px rgba(232,207,148,.14)}
+.badge{position:absolute;top:-11px;left:22px;background:linear-gradient(135deg,#F6E7B8,#B8954E);color:#1A1408;font-size:11px;font-weight:700;letter-spacing:.12em;padding:3px 10px;border-radius:999px}
+.cta{position:relative;text-align:center;overflow:hidden}
+.cta .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cta .kicon{width:72px;height:72px;margin-bottom:10px}
+.cta .glow{top:-40px}
+@media (max-width:820px){.khero{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}.fgrid .wide{grid-column:auto}header.top .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}nav{gap:12px}nav a{font-size:14px}.sticky nav>a:not(.btn){display:none}.hero{padding-top:44px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="/krateo/">KRATE<b>O</b></a>
-<nav><a href="/krateo/fr/#features">Fonctionnalités</a><a href="/krateo/fr/#plans">Offres</a><a href="/krateo/fr/support/">Assistance</a><a href="/">Hakmi Creations</a><span class="lang"><a href="/krateo/privacy/" hreflang="en" lang="en">EN</a> | <b>FR</b></span></nav>
+<header class="top sticky"><div class="wrap">
+<a class="brand" href="/krateo/fr/"><img src="/assets/krateo-icon.png" alt="" width="28" height="28">KRATE<b>O</b></a>
+<nav><a href="/krateo/fr/#features">Fonctionnalités</a><a href="/krateo/fr/#plans">Offres</a><a href="/krateo/fr/support/">Assistance</a><span class="lang"><a href="/krateo/privacy/" hreflang="en" lang="en">EN</a> | <b>FR</b></span><a class="btn gold small" href="https://apps.apple.com/fr/app/id6836321659">Télécharger</a></nav>
 </div></header>
 <main><div class="wrap"><article><p class="eyebrow">Krateo</p><h1>Politique de confidentialité</h1><p><strong>Date d’entrée en vigueur :</strong> 17 novembre 2026</p>
 <p>Krateo est une application de suivi d’entraînement pour iPhone (et Apple Watch). Elle est conçue par Mostafa HAKMI HAKOUMI, développeur indépendant (personne physique) publiant sous le nom commercial « Hakmi Creations », établi en France (« nous »). Nous sommes le responsable du traitement des données personnelles décrites ici.</p>
@@ -135,7 +163,7 @@ footer a{color:var(--dim)}
 <h2 id="11-contact">11. Contact</h2>
 <p>Mostafa HAKMI HAKOUMI (Hakmi Creations), 147 Rue Vincent Raspail, 83130 La Garde, France, <a href="mailto:hakmicreations@gmail.com">hakmicreations@gmail.com</a></p></article></div></main>
 <footer><div class="wrap">
-<span>© 2026 Mostafa Hakmi Hakoumi · Hakmi Creations</span>
+<span>© 2026 Mostafa Hakmi Hakoumi · <a href="/">Hakmi Creations</a></span>
 <span><a href="/krateo/fr/privacy/">Confidentialité</a> · <a href="/krateo/fr/terms/">Conditions</a> · <a href="/krateo/fr/support/">Assistance</a> · <a href="mailto:hakmicreations@gmail.com">hakmicreations@gmail.com</a></span>
 </div></footer>
 </body>

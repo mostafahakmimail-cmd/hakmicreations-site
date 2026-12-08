@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krateo: workout tracker for iPhone</title>
-<meta name="description" content="Krateo is a workout tracker for iPhone: log sets, follow plans, see progress and ask an AI coach that knows your training.">
+<meta name="description" content="Krateo is a workout tracker for iPhone: log sets, follow plans, see every record and ask an AI coach that knows your training.">
 <link rel="canonical" href="https://hakmicreations.com/krateo/">
 <link rel="alternate" hreflang="en" href="https://hakmicreations.com/krateo/">
 <link rel="alternate" hreflang="fr" href="https://hakmicreations.com/krateo/fr/">
@@ -56,47 +56,81 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);fon
 footer .wrap{display:flex;gap:14px 26px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--dim)}
 .lang{color:var(--dim);font-size:13.5px;white-space:nowrap}.lang a{color:var(--dim)}.lang b{color:var(--text);font-weight:600}
+.sticky{position:sticky;top:0;z-index:10;background:rgba(11,11,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand img{width:28px;height:28px;border-radius:7px;vertical-align:middle;margin-right:10px}
+nav{align-items:center}
+.btn.gold{background:linear-gradient(135deg,#F6E7B8,#E8CF94 45%,#B8954E);color:#1A1408;border-color:transparent}
+.btn.small{padding:8px 16px;font-size:14px;color:#1A1408!important}
+.goldtext{background:linear-gradient(90deg,#F6E7B8,#E8CF94 50%,#B8954E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.khero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.glow{position:absolute;left:50%;top:-120px;width:min(760px,100%);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(232,207,148,.18),rgba(232,207,148,0));pointer-events:none;z-index:-1}
+.kicon{width:84px;height:84px;border-radius:20px;box-shadow:0 0 40px rgba(232,207,148,.35);margin-bottom:22px;display:block}
+.trust{color:var(--dim);font-size:14px;margin-top:18px}
+.phone{justify-self:center;width:min(300px,100%);border-radius:40px;padding:10px;background:#1b1b1f;border:1px solid rgba(232,207,148,.35);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(232,207,148,.12)}
+.phone img{width:100%;height:auto;display:block;border-radius:31px}
+.stripsec{padding:40px 0 48px;overflow:hidden}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:0 20px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 150px;width:150px;height:150px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fgrid .wide{grid-column:span 2;border-color:rgba(232,207,148,.4);background:linear-gradient(135deg,rgba(232,207,148,.1),var(--surface) 60%)}
+.fgrid .wide h3{font-size:24px}
+.plan{position:relative}
+.plan.gold{border:1.5px solid #E8CF94;box-shadow:0 0 34px rgba(232,207,148,.14)}
+.badge{position:absolute;top:-11px;left:22px;background:linear-gradient(135deg,#F6E7B8,#B8954E);color:#1A1408;font-size:11px;font-weight:700;letter-spacing:.12em;padding:3px 10px;border-radius:999px}
+.cta{position:relative;text-align:center;overflow:hidden}
+.cta .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cta .kicon{width:72px;height:72px;margin-bottom:10px}
+.cta .glow{top:-40px}
+@media (max-width:820px){.khero{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}.fgrid .wide{grid-column:auto}header.top .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}nav{gap:12px}nav a{font-size:14px}.sticky nav>a:not(.btn){display:none}.hero{padding-top:44px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="/krateo/">KRATE<b>O</b></a>
-<nav><a href="/krateo/#features">Features</a><a href="/krateo/#plans">Plans</a><a href="/krateo/support/">Support</a><a href="/">Hakmi Creations</a><span class="lang"><b>EN</b> | <a href="/krateo/fr/" hreflang="fr" lang="fr">FR</a></span></nav>
+<header class="top sticky"><div class="wrap">
+<a class="brand" href="/krateo/"><img src="/assets/krateo-icon.png" alt="" width="28" height="28">KRATE<b>O</b></a>
+<nav><a href="/krateo/#features">Features</a><a href="/krateo/#plans">Plans</a><a href="/krateo/support/">Support</a><span class="lang"><b>EN</b> | <a href="/krateo/fr/" hreflang="fr" lang="fr">FR</a></span><a class="btn gold small" href="https://apps.apple.com/app/id6836321659">Download</a></nav>
 </div></header>
 
 <main>
-<div class="wrap hero">
-<div class="app" style="margin-bottom:26px"><img src="/assets/krateo-icon.png" alt="Krateo app icon" width="92" height="92"></div>
+<div class="wrap hero khero">
+<div class="glow" aria-hidden="true"></div>
+<div class="kcopy">
+<img class="kicon" src="/assets/krateo-icon.png" alt="Krateo app icon" width="84" height="84">
 <p class="eyebrow">Workout tracker for iPhone</p>
-<h1>Train. Track.<br>Get stronger.</h1>
-<p class="lead">Krateo logs your workouts, shows your progress and gives you a coach that knows every set you have done.</p>
-<div class="row"><a class="btn" href="https://apps.apple.com/app/id6836321659">Get Krateo on the App Store</a><a class="btn" href="#features">See what it does</a></div>
+<h1>Get stronger.<br><span class="goldtext">See it happen.</span></h1>
+<p class="lead">Krateo logs every set, marks every record and gives you a coach that knows your lifts.</p>
+<div class="row"><a class="btn gold" href="https://apps.apple.com/app/id6836321659">Get Krateo on the App Store</a><a class="btn" href="#features">See what it does</a></div>
+<p class="trust">Free to start · 7-day free trial on every plan · No ads</p>
 </div>
-<section><div class="wrap">
-<div class="shots"><img src="/assets/ex/bench_bb.jpg" alt="Bench press, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/squat_bb.jpg" alt="Squat, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/deadlift.jpg" alt="Deadlift, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/lat_pulldown.jpg" alt="Lat pulldown, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/pull_up.jpg" alt="Pull-up, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/ohp_bb.jpg" alt="Overhead press, with the working muscles highlighted" loading="lazy" width="512" height="512"></div>
-<p class="note" style="margin-top:14px">Exercise pictures from the app. Each of the 300+ exercises has its own.</p>
-</div></section>
+<div class="phone"><img src="/assets/shot-en-1.jpg" alt="The Krateo Workout tab: today’s plan, this week and your records" width="480" height="1031"></div>
+</div>
+<section class="stripsec"><div class="strip"><img src="/assets/ex/bench_bb.jpg" alt="Bench press, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/squat_bb.jpg" alt="Squat, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/deadlift.jpg" alt="Deadlift, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/pull_up.jpg" alt="Pull-up, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/ohp_bb.jpg" alt="Overhead press, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/lat_pulldown.jpg" alt="Lat pulldown, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/hip_thrust.jpg" alt="Hip thrust, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/leg_press.jpg" alt="Leg press, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/curl_db.jpg" alt="Dumbbell curl, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/dip.jpg" alt="Dip, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/face_pull.jpg" alt="Face pull, with the working muscles highlighted" loading="lazy" width="512" height="512"><img src="/assets/ex/cable_lateral.jpg" alt="Cable lateral raise, with the working muscles highlighted" loading="lazy" width="512" height="512"></div>
+<div class="wrap"><p class="note" style="margin-top:14px">300+ exercises, each with its own 3D picture and the working muscles highlighted.</p></div></section>
 <section id="features"><div class="wrap">
-<h2>What Krateo does</h2>
-<div class="grid"><div class="card"><h3>Log every set, fast</h3><p>Start from a routine or an empty workout. Weight, reps, rest timer and notes, with your last numbers ready beside each set.</p></div><div class="card"><h3>300+ exercises, pictured</h3><p>Every exercise has its own 3D picture with the working muscles highlighted, plus how to do it.</p></div><div class="card"><h3>Plans that fit your week</h3><p>Answer a few questions and Krateo builds a routine split for your goal, schedule and equipment.</p></div><div class="card"><h3>Progress you can read</h3><p>Records, volume, sets per muscle and a muscle map, by week, month or year.</p></div><div class="card"><h3>An AI coach that knows your training</h3><p>Ask what to train today or why a lift is stuck. Answers use your own workouts. Training advice only, not medical advice.</p></div><div class="card"><h3>Water and supplement reminders</h3><p>Choose your goal and times. Tick them off from the notification or the home screen widget.</p></div><div class="card"><h3>Apple Health</h3><p>Save your workouts and water to Apple Health.</p></div><div class="card"><h3>Share your workout</h3><p>Put your stats on your own photo in Instagram Story size, in five styles.</p></div></div>
+<h2>One app. Every rep counts.</h2>
+<div class="fgrid"><div class="card wide"><h3 class="goldtext">Every record, in gold</h3><p>New personal records light up in gold the moment you finish the set, and every exercise keeps its full list of records.</p></div><div class="card"><h3>Log fast</h3><p>Start from your plan or an empty workout. Your last numbers sit next to each set, with a rest timer and notes.</p></div><div class="card"><h3>Progress you can read</h3><p>Records, volume, sets per muscle and a muscle map, by week, month or year.</p></div><div class="card"><h3>Your plan in 20 seconds</h3><p>Pick a proven split and your level, and it’s ready. Or answer a few questions and the AI builds one for your goal, days and equipment.</p></div><div class="card"><h3>A coach that knows your lifts</h3><p>Ask what to train today or why a lift is stuck. Answers use your own workouts. Training advice only, not medical advice.</p></div><div class="card"><h3>Share it on your photo</h3><p>Put your workout stats on your own photo in Instagram Story size, in five styles.</p></div><div class="card"><h3>Water, supplements, to-do</h3><p>Set your water goal and supplement times, and tick them off right from the notification.</p></div><div class="card"><h3>Apple Health</h3><p>Save your workouts and water to Apple Health, if you turn it on.</p></div></div>
 </div></section>
 <section id="plans"><div class="wrap">
 <h2>Plans</h2>
-<p class="lead" style="margin-bottom:24px">Start free. Every paid plan begins with a 7-day free trial.</p>
-<div class="plans">
-<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>Workout logging and all 300+ exercises</li><li>3 routines</li><li>Last 30 days of history</li><li>Reminders, widget and Apple Health</li><li>5 AI Coach messages to try it</li></ul></div>
-<div class="card"><h3>Krateo Premium</h3><div class="price">$4.99 <small>a month, or $39.99 a year</small></div><ul><li>Unlimited routines</li><li>Full workout history</li><li>All statistics periods</li><li>Suggested weights for your next workout</li><li>10 AI Coach messages a month</li></ul></div>
-<div class="card"><h3>Krateo Premium + AI Coach</h3><div class="price">$14.99 <small>a month, or $119.99 a year</small></div><ul><li>Everything in Premium</li><li>300 AI Coach messages a month</li></ul></div>
-</div>
+<p class="lead" style="margin-bottom:24px">Start free. Every paid plan begins with a 7-day free trial, and we remind you before it ends.</p>
+<div class="plans"><div class="card plan"><h3>Free</h3><div class="price">$0</div><ul><li>Workout logging and all 300+ exercises</li><li>3 routines</li><li>Last 30 days of history</li><li>Reminders and Apple Health</li><li>5 AI Coach messages to try it</li></ul></div><div class="card plan gold"><span class="badge">7 DAYS FREE</span><h3>Krateo Premium</h3><div class="price">$4.99 <small>a month, or $39.99 a year</small></div><ul><li>Unlimited routines</li><li>Full workout history</li><li>All statistics periods</li><li>Suggested weights for your next workout</li><li>10 AI Coach messages a month</li></ul></div><div class="card plan"><h3>Krateo Premium + AI Coach</h3><div class="price">$14.99 <small>a month, or $119.99 a year</small></div><ul><li>Everything in Premium</li><li>300 AI Coach messages a month</li></ul></div></div>
 <p class="note" style="margin-top:16px">Prices in US dollars; the App Store shows your local price. Subscriptions renew automatically until cancelled in your iPhone settings. Full details in the <a href="/krateo/terms/">Terms of Use</a>.</p>
 </div></section>
 <section><div class="wrap">
-<h2>Your data</h2>
-<p class="lead">No ads and no tracking. Your photos stay on your phone. You can delete your account and everything in it from inside the app. Read the <a href="/krateo/privacy/">Privacy Policy</a>.</p>
+<h2>Your data stays yours</h2>
+<div class="grid"><div class="card"><h3>No ads, nothing sold</h3><p>No advertising, no data brokers, no tracking across other apps or websites. Your data is never sold.</p></div><div class="card"><h3>Photos stay on your phone</h3><p>The photo you share your workout on is used only on your iPhone to make the image.</p></div><div class="card"><h3>Delete it all, any time</h3><p>Export your data or delete your account and everything in it from inside the app.</p></div></div>
+<p class="note" style="margin-top:16px">Read the <a href="/krateo/privacy/">Privacy Policy</a>.</p>
+</div></section>
+<section class="cta"><div class="wrap">
+<div class="glow" aria-hidden="true"></div>
+<img class="kicon" src="/assets/krateo-icon.png" alt="" width="72" height="72">
+<h2>Your next record is waiting.</h2>
+<a class="btn gold" href="https://apps.apple.com/app/id6836321659">Get Krateo on the App Store</a>
 </div></section>
 </main>
 <footer><div class="wrap">
-<span>© 2026 Mostafa Hakmi Hakoumi · Hakmi Creations</span>
+<span>© 2026 Mostafa Hakmi Hakoumi · <a href="/">Hakmi Creations</a></span>
 <span><a href="/krateo/privacy/">Privacy</a> · <a href="/krateo/terms/">Terms</a> · <a href="/krateo/support/">Support</a> · <a href="mailto:hakmicreations@gmail.com">hakmicreations@gmail.com</a></span>
 </div></footer>
 </body>
